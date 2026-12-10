@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103e31">
+  <meta name="description" content="منظّم شخصي للعبادات في شهر رجب ١٤٤٨ هـ">
+  <title>زاد رجب | منظّم العبادات</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/theme.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/profiles.js" defer></script>
+  <script src="/site.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#daily" aria-label="زاد رجب، صفحة المتابعة اليومية">
+        <span class="brand-mark" data-icon="moon"></span>
+        <span><b>زاد رجب</b><small id="brand-label">منظّم العبادات</small></span>
+      </a>
+      <nav id="navigation" class="main-nav" hidden aria-label="أقسام المنظّم">
+        <a class="nav-link" href="#daily"><span data-icon="calendar"></span> المتابعة اليومية</a>
+        <a class="nav-link" href="#reports"><span data-icon="chart"></span> الإحصائيات</a>
+      </nav>
+      <div class="header-actions"><div class="year"><span data-icon="spark"></span> رجب ١٤٤٨ هـ</div><button class="theme-toggle" type="button" data-theme-toggle aria-label="الوضع الليلي" aria-pressed="false"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button></div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <div class="hero-kicker"><span data-icon="spark"></span> <span id="hero-label">شهر من الأشهر الحُرُم</span></div>
+        <h1 id="hero-title">زاد رجب</h1>
+        <p>نظّم عباداتك يومًا بيوم، وتابع ما أنجزته طوال الشهر.</p>
+      </div>
+    </section>
+
+    <section id="profile-gate" class="panel worship-profile" aria-labelledby="profile-title">
+      <div class="panel-heading">
+        <span class="icon-box" data-icon="book"></span>
+        <div><h2 id="profile-title">ابدأ باسمك</h2><p id="profile-hint">احفظ عباداتك وتقدّمك في ملفك الشخصي.</p></div>
+      </div>
+      <p id="profile-loading" role="status">جاري فتح ملفك…</p>
+      <div id="profile-entry" hidden>
+        <div class="period-switch entry-switch" aria-label="طريقة الدخول">
+          <button id="new-entry" type="button" aria-pressed="true">أول مرة</button>
+          <button id="returning-entry" type="button" aria-pressed="false">عندي كود</button>
+        </div>
+        <form id="profile-form" class="profile-form">
+          <label for="visitor-name">اسمك</label>
+          <input id="visitor-name" autocomplete="given-name" maxlength="60" placeholder="مثال: أحمد" required>
+          <button class="primary" type="submit">افتح ملف العبادات</button>
+        </form>
+        <form id="login-form" class="profile-form" hidden>
+          <label for="visitor-code">كود الدخول</label>
+          <input id="visitor-code" type="password" dir="ltr" autocomplete="off" maxlength="116" required>
+          <button class="primary" type="submit">ادخل بكود الملف</button>
+        </form>
+        <p id="profile-feedback" role="status"></p>
+      </div>
+    </section>
+
+    <div id="profile-bar" class="panel worship-profile-bar" hidden>
+      <p>ملف العبادات باسم <strong id="active-name"></strong></p>
+      <div class="worship-profile-options">
+        <details id="code-panel">
+          <summary>كود الدخول</summary>
+          <p>احفظ الكود عشان تفتح نفس الملف من أي جهاز.</p>
+          <div class="worship-code" id="code-actions" hidden>
+            <input id="issued-code" aria-label="كود ملف العبادات" dir="ltr" readonly>
+            <button id="copy-code" type="button" class="quiet">نسخ الكود</button>
+          </div>
+          <button id="show-code" type="button" class="quiet">عرض الكود الثابت</button>
+        </details>
+        <details id="delete-profile">
+          <summary>حذف حسابي</summary>
+          <p>ده هيمسح ملفك وعباداتك وتقدّمك من كل الأجهزة. اكتب «حذف» للتأكيد.</p>
+          <form class="profile-form" id="delete-profile-form">
+            <input id="delete-confirm" aria-label="اكتب حذف للتأكيد" autocomplete="off" required>
+            <button class="quiet danger-control" type="submit">حذف نهائي</button>
+          </form>
+        </details>
+      </div>
+    </div>
+    <section id="legacy-panel" class="panel worship-profile-bar" hidden>
+      <div><strong>عندك عبادات محفوظة على المتصفح ده</strong><p>انقلها لملفك عشان تكمّل بنفس التقدّم من أي جهاز.</p></div>
+      <button id="import-worship" type="button" class="quiet">نقل العبادات للملف</button>
+    </section>
+
+    <div id="daily-view" hidden>
+      <div class="dashboard">
+        <section class="day-area" aria-labelledby="day-title">
+          <header class="section-head">
+            <div>
+              <h2 id="day-title" tabindex="-1">اليوم ١ من رجب</h2>
+              <p id="day-date"></p>
+            </div>
+            <button id="today" class="quiet" type="button"><span data-icon="calendar"></span> الذهاب لليوم</button>
+          </header>
+
+          <section class="panel worship-panel" aria-labelledby="worship-title">
+            <div class="panel-heading">
+              <span class="icon-box" data-icon="book"></span>
+              <div><h3 id="worship-title">عبادات اليوم</h3><p>أضف ما تنوي عمله، وعلّم عليه عند إتمامه.</p></div>
+            </div>
+            <form id="task-form" class="task-form">
+              <input id="task-name" aria-label="اسم العبادة" placeholder="مثال: قراءة ورد القرآن" maxlength="120" required autocomplete="off">
+              <button type="submit" class="primary"><span data-icon="plus"></span> إضافة عبادة</button>
+            </form>
+            <div class="suggestions" aria-label="عبادات مقترحة">
+              <span>إضافة سريعة</span>
+              <button type="button" data-suggestion="ورد القرآن">ورد القرآن</button>
+              <button type="button" data-suggestion="أذكار الصباح">أذكار الصباح</button>
+              <button type="button" data-suggestion="أذكار المساء">أذكار المساء</button>
+              <button type="button" data-suggestion="صلاة الضحى">صلاة الضحى</button>
+            </div>
+            <div class="task-lists">
+              <section aria-labelledby="todo-title">
+                <h4 id="todo-title"><span class="list-mark" data-icon="circle"></span> قيد الإنجاز <span class="count" id="todo-count">٠</span></h4>
+                <ul id="todo-list" class="task-list"></ul>
+                <div id="todo-empty" class="empty"><span data-icon="list"></span><p>مفيش عبادات في القائمة</p><small>أضف أول عبادة لليوم من الخانة فوق.</small></div>
+              </section>
+              <section aria-labelledby="done-title">
+                <h4 id="done-title"><span class="list-mark done-mark" data-icon="checked"></span> تمّ الإنجاز <span class="count" id="done-count">٠</span></h4>
+                <ul id="done-list" class="task-list"></ul>
+                <div id="done-empty" class="empty done-empty"><span data-icon="check"></span><p>العبادات اللي تخلّصها هتظهر هنا</p></div>
+              </section>
+            </div>
+          </section>
+
+          <section class="panel summary" aria-labelledby="daily-summary-title">
+            <div class="panel-heading"><span class="icon-box" data-icon="chart"></span><div><h3 id="daily-summary-title">ملخّص اليوم</h3><p>بيتحدّث تلقائيًا مع كل عبادة تسجّلها.</p></div></div>
+            <div id="daily-totals" class="metrics"></div>
+          </section>
+        </section>
+
+        <aside class="sidebar" aria-label="تقويم رجب وتقدّم الشهر">
+          <section class="panel calendar-panel" aria-labelledby="calendar-title">
+            <div class="panel-heading"><span class="icon-box gold-box" data-icon="calendar"></span><div><h3 id="calendar-title">تقويم رجب</h3><p>اختار يوم عشان تتابع عباداته.</p></div></div>
+            <div class="weekdays" aria-hidden="true"><span>سبت</span><span>أحد</span><span>اثن</span><span>ثلا</span><span>أرب</span><span>خمي</span><span>جمع</span></div>
+            <div class="calendar-grid" id="calendar" aria-label="أيام رجب"></div>
+            <div class="calendar-legend"><span><i class="legend-selected"></i> اليوم المختار</span><span><i class="legend-completed"></i> فيه إنجاز</span></div>
+          </section>
+          <section class="panel month-panel" aria-labelledby="month-title">
+            <div class="panel-heading"><span class="icon-box" data-icon="chart"></span><div><h3 id="month-title">تقدّم الشهر</h3><p id="month-progress-copy"></p></div></div>
+            <div class="progress-head"><span>نسبة الإنجاز</span><b id="month-percent">٠٪</b></div>
+            <progress id="month-progress" aria-label="نسبة إنجاز عبادات الشهر" max="100" value="0"></progress>
+            <a class="report-link" href="#reports">عرض الإحصائيات <span data-icon="chart"></span></a>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <section id="reports-view" hidden aria-labelledby="report-title">
+      <header class="section-head report-head"><div><h2 id="report-title" tabindex="-1">إحصائيات العبادات</h2><p>راجع حصيلة عباداتك في رجب.</p></div></header>
+      <section class="panel report-panel" aria-label="ملخّص الفترة">
+        <div class="report-controls">
+          <div class="period-switch" aria-label="نوع الفترة">
+            <button type="button" data-period="day" aria-pressed="false">يومي</button>
+            <button type="button" data-period="week" aria-pressed="true">أسبوعي</button>
+            <button type="button" data-period="month" aria-pressed="false">شهري</button>
+          </div>
+          <div class="range-picker"><label for="report-range">الفترة</label><select id="report-range"></select></div>
+        </div>
+        <h3 id="range-title"></h3>
+        <div id="report-totals" class="metrics"></div>
+      </section>
+      <div class="report-grid">
+        <section class="panel report-panel" aria-labelledby="group-title">
+          <div class="panel-heading"><span class="icon-box" data-icon="checked"></span><div><h3 id="group-title">العبادات المكتملة</h3><p>عدد المرّات لكل عبادة خلال الفترة.</p></div></div>
+          <ul id="report-groups" class="report-list"></ul>
+        </section>
+        <section class="panel report-panel" aria-labelledby="day-breakdown-title">
+          <div class="panel-heading"><span class="icon-box gold-box" data-icon="calendar"></span><div><h3 id="day-breakdown-title">تفاصيل الأيام</h3><p>اضغط على يوم لمراجعة عباداته.</p></div></div>
+          <ul id="report-days" class="report-list"></ul>
+        </section>
+      </div>
+    </section>
+
+    <footer><span data-icon="moon"></span> <span id="footer-name">زاد رجب</span><span id="tracking-note" hidden>فتح رابط المشاركة بيتسجّل عند صاحب الرابط.</span></footer>
+  </main>
+  <div id="feedback" role="status" aria-live="polite"></div>
+</body>
+</html>
+
+
+
+

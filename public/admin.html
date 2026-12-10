@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f392b">
+  <meta name="robots" content="noindex">
+  <title>لوحة تحكم زاد رجب</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/theme.js" defer></script>
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell admin-bar">
+      <a class="brand" href="/"><span><b id="admin-brand">زاد رجب</b><small>لوحة التحكم</small></span></a>
+      <div class="header-actions">
+        <a class="year" href="/">افتح التطبيق</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="الوضع الليلي" aria-pressed="false"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="shell admin-shell">
+    <header class="section-head admin-heading">
+      <div><h1>لوحة تحكم زاد رجب</h1><p>تابع روابط المشاركة وعدّل محتوى التطبيق وطريقة عرضه.</p></div>
+      <button id="refresh-links" type="button" class="quiet">تحديث الحالة</button>
+    </header>
+    <section class="panel admin-panel" aria-labelledby="links-title">
+      <div class="section-head"><div><h2 id="links-title">روابط المشاركة</h2><p>أنشئ رابط لكل شخص أو مجموعة وتابع أول مرة اتفتح فيها.</p></div></div>
+      <div class="metrics link-metrics">
+        <div class="metric"><strong id="links-total">٠</strong><span>الروابط</span></div>
+        <div class="metric"><strong id="links-opened">٠</strong><span>اتفتحت</span></div>
+        <div class="metric"><strong id="links-pending">٠</strong><span>لسّه ما اتفتحتش</span></div>
+      </div>
+      <div class="admin-link-grid">
+        <form id="link-form" class="admin-form">
+          <label for="link-label">اسم الرابط عندك</label>
+          <div class="task-form">
+            <input id="link-label" type="text" placeholder="مثال: مجموعة الأصحاب" maxlength="80" required>
+            <button type="submit" class="primary">إنشاء رابط</button>
+          </div>
+          <p class="admin-note">لو حد أعاد مشاركة الرابط، أي فتح بيتسجّل على نفس الرابط.</p>
+        </form>
+        <div class="admin-records">
+          <label for="link-search">البحث عن رابط</label>
+          <input id="link-search" class="admin-input" type="search" placeholder="اكتب اسم الرابط">
+          <ul id="share-links" class="task-list" aria-label="حالة الروابط"></ul>
+        </div>
+      </div>
+    </section>
+    <section class="panel admin-panel settings-panel" aria-labelledby="settings-title">
+      <div class="section-head"><div><h2 id="settings-title">محتوى التطبيق ومظهره</h2><p>التعديلات بتظهر للزوّار عند فتح التطبيق.</p></div></div>
+      <form id="settings-form" class="admin-form settings-grid">
+        <div><label for="site-title">اسم التطبيق</label><input id="site-title" maxlength="42" required></div>
+        <div><label for="brand-label">الوصف في الشريط العلوي</label><input id="brand-label" maxlength="45"></div>
+        <div><label for="hero-label">العبارة فوق عنوان الصفحة</label><input id="hero-label" maxlength="60"></div>
+        <div>
+          <label for="default-theme">وضع العرض الافتراضي</label>
+          <select id="default-theme"><option value="system">حسب إعداد الجهاز</option><option value="light">فاتح</option><option value="dark">ليلي</option></select>
+        </div>
+        <div><label for="greeting">الترحيب في الصفحة الرئيسية</label><textarea id="greeting" maxlength="180" rows="3" required></textarea></div>
+        <div><label for="profile-hint">النص في شاشة الدخول</label><textarea id="profile-hint" maxlength="140" rows="3"></textarea></div>
+        <div><label for="suggestions">اقتراحات الإضافة السريعة</label><p class="field-hint" id="suggestion-hint">كل اقتراح في سطر. لحد ٦ اقتراحات.</p><textarea id="suggestions" aria-describedby="suggestion-hint" maxlength="370" rows="5"></textarea></div>
+        <div class="settings-action"><button type="submit" class="primary" disabled>حفظ التعديلات</button></div>
+      </form>
+    </section>
+    <dialog id="delete-link-dialog" class="panel delete-link-dialog" aria-labelledby="delete-link-title" aria-describedby="delete-link-description">
+      <form id="delete-link-form" class="admin-form">
+        <h2 id="delete-link-title">حذف رابط المشاركة</h2>
+        <p id="delete-link-description"></p>
+        <div class="dialog-actions">
+          <button id="cancel-delete-link" type="button" class="quiet" autofocus>إلغاء</button>
+          <button id="confirm-delete-link" type="submit" class="primary danger-button">حذف الرابط</button>
+        </div>
+        <p id="delete-link-feedback" class="field-hint" role="status" hidden></p>
+      </form>
+    </dialog>
+    <p class="admin-status" id="admin-status" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
+
